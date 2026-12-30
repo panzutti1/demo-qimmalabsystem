@@ -15244,6 +15244,7 @@ export type Database = {
         Returns: Json;
       };
       wht_letterhead_save: { Args: { _p: Json }; Returns: Json };
+      wht_supplier_legal_name_save: { Args: { _name: string; _party: string }; Returns: Json };
       wht_supplier_tax_id_fill: { Args: { _party: string; _tax_id: string }; Returns: Json };
       company_profile_save: {
         Args: { _p: Json };

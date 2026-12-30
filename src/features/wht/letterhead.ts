@@ -175,6 +175,16 @@ export async function fillSupplierTaxId(party: string, taxId: string) {
   return r.data as { tax_id: string; saved_on_supplier: boolean; notices: number };
 }
 
+/** the name his notices carry instead of the everyday one; saved on the supplier and on his valid notices */
+export async function saveSupplierLegalName(party: string, name: string) {
+  const r = await supabase.rpc("wht_supplier_legal_name_save", { _party: party, _name: name });
+  if (r.error) {
+    const msg = r.error.message ?? "";
+    throw new Error(/[؀-ۿ]/.test(msg) ? msg : dbErrorMessage(r.error, "تعذر حفظ الاسم القانوني."));
+  }
+  return r.data as { legal_name: string; saved_on_supplier: boolean; notices: number };
+}
+
 /** what is missing on our side / the supplier's for a proper notice */
 export function letterheadGaps(h: { cr: string; taxId: string }, supplierTaxId: string): string[] {
   const out: string[] = [];

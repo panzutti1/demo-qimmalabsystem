@@ -211,6 +211,13 @@ export const NAMED: Record<string, Named> = {
     verb: ["حذف حركات مالية لطرف", "Deleted a party's movements"],
   },
   wht_notice_issue: { kind: "financial", verb: ["أصدر إشعار خصم 3%", "Issued a 3% notice"] },
+  wht_supplier_legal_name: {
+    kind: "update",
+    verb: [
+      "سجّل الاسم القانوني لمورد على إشعار الخصم",
+      "Saved a supplier's legal name on the 3% notice",
+    ],
+  },
   wht_notice_void: {
     kind: "cancel",
     verb: ["ألغى إشعار خصم 3%", "Voided a 3% notice"],
