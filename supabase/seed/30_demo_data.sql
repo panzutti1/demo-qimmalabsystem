@@ -25,7 +25,7 @@ FROM (VALUES
   ('de000000-0000-4000-8000-000000000010','youssef@valleyx.demo','يوسف كمال'),
   ('de000000-0000-4000-8000-000000000011','gm@valleyx.demo','عمرو الشافعي')) v(id, email, name);
 
-UPDATE public.profiles p SET is_demo = true, full_name = v.name, job_title = v.title, avatar_path = 'static:demo/' || v.n || '.svg', is_active = true
+UPDATE public.profiles p SET is_demo = true, full_name = v.name, job_title = v.title, avatar_path = 'static:demo/staff/' || v.n || '.svg', is_active = true
 FROM (VALUES
   ('de000000-0000-4000-8000-000000000001','سارة محمود','مسؤولة مبيعات أولى','01'),
   ('de000000-0000-4000-8000-000000000002','كريم عادل','مسؤول مبيعات','02'),
@@ -37,7 +37,7 @@ FROM (VALUES
   ('de000000-0000-4000-8000-000000000008','أحمد سمير','محاسب','08'),
   ('de000000-0000-4000-8000-000000000009','منة طارق','مسؤولة تعاقدات','09'),
   ('de000000-0000-4000-8000-000000000010','يوسف كمال','مسؤول مشتريات','10'),
-  ('de000000-0000-4000-8000-000000000011','عمرو الشافعي','المدير العام','04')) v(id, name, title, n)
+  ('de000000-0000-4000-8000-000000000011','عمرو الشافعي','المدير العام','11')) v(id, name, title, n)
 WHERE p.id = v.id::uuid;
 
 INSERT INTO public.access_assignments(user_id, role_code) VALUES
