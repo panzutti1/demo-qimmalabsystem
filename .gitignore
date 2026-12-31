@@ -38,3 +38,4 @@ web/dist
 # manifest preview harness output (CI only)
 .preview-dist
 preview-shots
+demo-site
