@@ -1,4 +1,4 @@
-// Night (cinematic, default) or day theme. The choice is kept per browser in localStorage («vx.theme»);
+// Day (default in this demo copy) or night theme. The choice is kept per browser in localStorage («vx.theme»);
 // THEME_BOOT runs in <head> before the first paint so the page never flashes the other theme.
 import { useCallback, useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
@@ -8,11 +8,11 @@ export type Theme = "night" | "day";
 export const THEME_KEY = "vx.theme";
 
 /** Inline boot script (keep tiny; runs before React). */
-export const THEME_BOOT = `try{if(localStorage.getItem("${THEME_KEY}")!=="day")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}`;
+export const THEME_BOOT = `try{if(localStorage.getItem("${THEME_KEY}")==="night")document.documentElement.classList.add("dark")}catch(e){}`;
 
 const listeners = new Set<() => void>();
 function read(): Theme {
-  if (typeof document === "undefined") return "night";
+  if (typeof document === "undefined") return "day";
   return document.documentElement.classList.contains("dark") ? "night" : "day";
 }
 
@@ -33,7 +33,7 @@ export function useTheme(): [Theme, (t: Theme) => void] {
       return () => listeners.delete(cb);
     },
     read,
-    () => "night" as Theme,
+    () => "day" as Theme,
   );
   return [theme, useCallback((t: Theme) => setTheme(t), [])];
 }
