@@ -5,7 +5,7 @@
 // account that matches nothing keeps the plain card.
 
 export type AccountThemeKey =
-  "cib" | "cib_personal" | "vodafone" | "instapay" | "misr" | "safe" | "clearing" | "tax";
+  "cib" | "cib_personal" | "vodafone" | "instapay" | "misr" | "nbe" | "safe" | "clearing" | "tax";
 
 export type AccountTheme = {
   key: AccountThemeKey;
@@ -77,6 +77,16 @@ export const ACCOUNT_THEMES: Record<AccountThemeKey, AccountTheme> = {
     subInk: "#7f2a33",
     edge: "#eec6cb",
   },
+  nbe: {
+    key: "nbe",
+    art: "/brand/accounts/nbe.webp",
+    title: "البنك الأهلي المصري",
+    sub: null,
+    number: true,
+    ink: "#0b4a2b",
+    subInk: "#2c7a52",
+    edge: "#bfe3cd",
+  },
   safe: {
     key: "safe",
     art: "/brand/accounts/safe.webp",
@@ -146,6 +156,7 @@ export function accountThemeKey(a: ThemeInput): AccountThemeKey | null {
     return /شخصي|personal/.test(fold(a.name)) ? "cib_personal" : "cib";
   }
   if (/بنك مصر|banque misr|\bmisr\b|^misr-/.test(text) || code.startsWith("MISR")) return "misr";
+  if (/البنك الاهلي المصري|national bank of egypt|\bnbe\b|^nbe-/.test(text) || code.startsWith("NBE")) return "nbe";
   return null;
 }
 

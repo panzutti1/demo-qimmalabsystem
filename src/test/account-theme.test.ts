@@ -56,6 +56,12 @@ describe("account card themes (owner 2026-12-08)", () => {
     expect(accountThemeKey({ code: "B3", name: "حساب إنستاباي", kind: "bank" })).toBe("instapay");
   });
 
+  it("the National Bank of Egypt (demo account)", () => {
+    expect(
+      accountThemeKey({ code: "NBE-4410", name: "الحساب الجاري للشركة", kind: "bank", bank_name: "البنك الأهلي المصري" }),
+    ).toBe("nbe");
+  });
+
   it("an unknown bank or wallet keeps the plain card", () => {
     expect(
       accountThemeKey({ code: "QNB-1", name: "حساب QNB", kind: "bank", bank_name: "QNB" }),

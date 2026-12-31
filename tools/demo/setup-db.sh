@@ -35,5 +35,6 @@ export PGOPTIONS="-c search_path=public,extensions"
 run "settings" -f supabase/seed/10_settings.sql
 run "hotels" -f supabase/seed/20_hotels.sql
 run "demo bookings" -f supabase/seed/30_demo_data.sql
+run "cash accounts" -f supabase/seed/35_accounts.sql
 run "logins" -1 -v pw="$DEMO_PASSWORD" -f supabase/seed/40_logins.sql
 psql -Atc "select 'hotels: '||(select count(*) from accommodations)||', bookings: '||(select count(*) from reservations)||', logins: '||(select count(*) from auth.users)"
