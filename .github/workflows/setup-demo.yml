@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "build = first time, reset = empty the demo and build it again"
+        description: "build = first time, reset = empty the demo and build it again, photos = only copy the photos"
         type: choice
-        options: [build, reset]
+        options: [build, reset, photos]
         default: build
       photos_source:
         description: "Copy hotel photos from (https://<project>.supabase.co). Leave empty to skip."
@@ -23,6 +23,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - name: Database
+        if: inputs.mode != 'photos'
         env:
           DB_URL: ${{ secrets.DEMO_DB_URL }}
           DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
