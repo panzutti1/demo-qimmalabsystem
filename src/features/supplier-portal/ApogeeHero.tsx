@@ -389,7 +389,7 @@ export const APOGEE_CSS = `
 .ap-nav{width:100%;max-width:1800px;margin:0 auto;padding:20px 20px 0;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:50}
 .ap-logo{display:flex;align-items:center;gap:10px}
 .ap-logo-svg{width:28px;height:28px}
-.ap-logo-img{height:28px;width:auto;max-width:120px;object-fit:contain}
+.ap-logo-img{height:32px;width:auto;max-width:120px;object-fit:contain;background:rgba(255,255,255,.95);border-radius:8px;padding:3px 5px}
 .ap-word{font-size:22px;font-weight:450;line-height:1;letter-spacing:-0.02em}
 .ap-lg{display:none}
 .ap-pill{height:52px;padding:0 24px;display:flex;align-items:center;gap:30px;background:rgba(10,7,7,0.35);border-radius:11px;

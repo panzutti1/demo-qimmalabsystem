@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ImageUp, Landmark, Plus, Save, Trash2, X } from "lucide-react";
+import { Eraser, ImageUp, Landmark, Plus, Save, Trash2, Undo2, X } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,7 @@ import {
   type Company,
   type CompanyInput,
 } from "@/features/company/api";
+import { cleanLogo } from "@/features/company/logo-clean";
 import { InvoiceSheet, VoucherSheet } from "@/features/documents/Sheets";
 import { SAMPLE_BOOKING } from "@/features/documents/sample";
 import { WhtLetterheadPanel } from "@/features/wht/LetterheadPanel";
@@ -71,6 +72,8 @@ function CompanyForm({ initial, canEdit }: { initial: Company; canEdit: boolean 
   const [f, setF] = useState<CompanyInput>(() => toInput(initial));
   const [error, setError] = useState("");
   const [uploading, setUploading] = useState(false);
+  /** the picture as it was before the background was taken off — «رجّع الأصلي» */
+  const [original, setOriginal] = useState<{ path: string | null; file?: File } | null>(null);
   const [preview, setPreview] = useState<"invoice" | "voucher">("invoice");
   const file = useRef<HTMLInputElement>(null);
   useEffect(() => setF(toInput(initial)), [initial]);
@@ -92,13 +95,60 @@ function CompanyForm({ initial, canEdit }: { initial: Company; canEdit: boolean 
     if (!fileObj) return;
     setUploading(true);
     try {
-      set("logo_path", await uploadLogo(fileObj));
-      toast.success("اللوجو اترفع — اضغط «حفظ» عشان يتثبت");
+      const cleaned = await cleanLogo(fileObj).catch(() => ({ file: null }));
+      set("logo_path", await uploadLogo(cleaned.file ?? fileObj));
+      setOriginal(cleaned.file ? { path: null, file: fileObj } : null);
+      toast.success(
+        cleaned.file
+          ? "اللوجو اترفع والخلفية اتشالت — اضغط «حفظ» عشان يتثبت"
+          : "اللوجو اترفع — اضغط «حفظ» عشان يتثبت",
+      );
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "تعذر رفع اللوجو");
     } finally {
       setUploading(false);
       if (file.current) file.current.value = "";
+    }
+  }
+
+  /** the logo already there: take its background off (also a coloured one — here the person asked for it) */
+  async function onClean() {
+    const url = logoUrl(f.logo_path);
+    if (!url) return;
+    setUploading(true);
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("تعذر قراءة اللوجو");
+      const cleaned = await cleanLogo(await res.blob(), true);
+      if (!cleaned.file) {
+        toast.info(
+          cleaned.skipped === "busy"
+            ? "خلفية اللوجو صورة أو ألوان متدرجة، فمش هتتشال تلقائي — ارفع PNG شفاف"
+            : "اللوجو خلفيته شفافة أصلًا",
+        );
+        return;
+      }
+      const before = f.logo_path;
+      set("logo_path", await uploadLogo(cleaned.file));
+      setOriginal({ path: before });
+      toast.success("الخلفية اتشالت — اضغط «حفظ» عشان يتثبت");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "تعذر تعديل اللوجو");
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  async function onOriginal() {
+    if (!original) return;
+    setUploading(true);
+    try {
+      set("logo_path", original.file ? await uploadLogo(original.file) : original.path);
+      setOriginal(null);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "تعذر رفع اللوجو");
+    } finally {
+      setUploading(false);
     }
   }
 
@@ -170,14 +220,32 @@ function CompanyForm({ initial, canEdit }: { initial: Company; canEdit: boolean 
                         size="sm"
                         variant="ghost"
                         aria-label="شيل اللوجو"
-                        onClick={() => set("logo_path", null)}
+                        onClick={() => {
+                          set("logo_path", null);
+                          setOriginal(null);
+                        }}
                       >
                         <X className="size-4" />
                       </Button>
                     )}
                   </div>
                 )}
-                <p className="text-[11px] text-muted-foreground">PNG شفاف أحسن، لحد 2 ميجا.</p>
+                {canEdit && f.logo_path && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    className="w-full"
+                    disabled={uploading}
+                    onClick={() => void (original ? onOriginal() : onClean())}
+                  >
+                    {original ? <Undo2 className="size-4" /> : <Eraser className="size-4" />}
+                    {original ? "رجّع الأصلي" : "شيل الخلفية"}
+                  </Button>
+                )}
+                <p className="text-[11px] text-muted-foreground">
+                  الخلفية السادة بتتشال تلقائي وقت الرفع. لحد 2 ميجا.
+                </p>
               </div>
               <div className="grid content-start gap-4 sm:grid-cols-2">
                 <TextField

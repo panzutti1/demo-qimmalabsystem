@@ -12,7 +12,7 @@ export function CompanyBrand({ compact = false }: { compact?: boolean }) {
           src={logo}
           alt={c.name}
           title={c.name}
-          className="size-10 rounded-xl border bg-white object-contain p-0.5"
+          className="h-10 w-auto min-w-10 max-w-28 rounded-xl bg-white object-contain p-1"
         />
       );
     if (isDefaultBrand(c)) return <LogoMark size={40} />;
@@ -34,7 +34,7 @@ export function CompanyBrand({ compact = false }: { compact?: boolean }) {
           <img
             src={logo}
             alt=""
-            className="size-10 shrink-0 rounded-xl border bg-white object-contain p-0.5"
+            className="h-10 w-auto min-w-10 max-w-28 shrink-0 rounded-xl border bg-white object-contain p-1"
           />
         ) : (
           <div

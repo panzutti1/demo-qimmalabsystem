@@ -54,7 +54,7 @@ export const STAGE_CSS = `
 /* masthead */
 .vxst .st-logo{position:absolute;left:calc(24*var(--t));top:calc(22*var(--t));height:calc(19*var(--t));display:flex;align-items:center;gap:calc(8*var(--t));
   text-decoration:none;color:#fff}
-.vxst .st-logo img{height:100%;width:auto;display:block}
+.vxst .st-logo img{height:130%;width:auto;display:block;background:rgba(255,255,255,.95);border-radius:calc(4*var(--t));padding:calc(2*var(--t))}
 .vxst .st-logo b{font-family:var(--lab);font-weight:700;font-size:calc(15*var(--t));letter-spacing:calc(2*var(--t));text-transform:uppercase}
 .vxst .st-mast{position:absolute;right:calc(11*var(--t));top:calc(12*var(--t));height:calc(41*var(--t));display:flex;align-items:center;gap:calc(10*var(--t))}
 .vxst .st-pill{height:calc(41*var(--t));display:flex;align-items:center;text-decoration:none;position:relative}
