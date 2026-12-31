@@ -16,7 +16,11 @@ print({"user": user, "pw": pw, "trim": pw.strip("@[] "), "host": host, "port": p
 export PGUSER="$(part user)" PGHOST="$(part host)" PGPORT="$(part port)" PGDATABASE="$(part db)" PGPASSWORD="$(part pw)"
 if ! psql -Atc "select 1" >/dev/null 2>&1; then
   export PGPASSWORD="$(part trim)"
-  psql -Atc "select 1" >/dev/null 2>&1 || { echo "STOP: the database refused the login. Check DEMO_DB_URL (password)."; exit 1; }
+  if ! psql -Atc "select 1" >/dev/null 2>/tmp/login.err; then
+    echo "STOP: could not sign in to the database. Check DEMO_DB_URL. The server said:"; sed 's/^/  /' /tmp/login.err
+    case "$PGPASSWORD" in *PASSWORD_HERE*) echo "  (the words PASSWORD_HERE are still in the address)";; esac
+    exit 1
+  fi
 fi
 [ "${#DEMO_PASSWORD}" -ge 12 ] || { echo "STOP: DEMO_PASSWORD needs 12 characters or more."; exit 1; }
 run() { echo "== $1"; psql -v ON_ERROR_STOP=1 -q -o /dev/null "${@:2}"; }
