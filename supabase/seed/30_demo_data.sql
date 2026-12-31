@@ -46,7 +46,7 @@ INSERT INTO public.access_assignments(user_id, role_code) VALUES
   ('de000000-0000-4000-8000-000000000005','operations'), ('de000000-0000-4000-8000-000000000006','operations'),
   ('de000000-0000-4000-8000-000000000007','finance'), ('de000000-0000-4000-8000-000000000008','finance'),
   ('de000000-0000-4000-8000-000000000009','purchasing'), ('de000000-0000-4000-8000-000000000010','purchasing'),
-  ('de000000-0000-4000-8000-000000000011','general_manager');
+  ('de000000-0000-4000-8000-000000000011','general_manager'), ('de000000-0000-4000-8000-000000000011','system_administrator');
 
 CREATE TEMP TABLE demo_ids(k text PRIMARY KEY, id uuid) ON COMMIT DROP;
 CREATE FUNCTION pg_temp.as_(_n int) RETURNS void LANGUAGE sql AS $$
