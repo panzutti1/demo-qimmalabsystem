@@ -26,6 +26,7 @@ jobs:
         if: inputs.mode != 'photos'
         env:
           DB_URL: ${{ secrets.DEMO_DB_URL }}
+          DB_PASSWORD: ${{ secrets.DEMO_DB_PASSWORD }}
           DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
           MODE: ${{ inputs.mode }}
         run: bash tools/demo/setup-db.sh
