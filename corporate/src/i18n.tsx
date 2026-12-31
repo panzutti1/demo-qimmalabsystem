@@ -64,7 +64,7 @@ const W = {
   error: ["حصلت مشكلة في التحميل — جرّب تاني.", "Couldn't load — please try again."],
   checkIn: ["الدخول", "Check-in"],
   checkOut: ["الخروج", "Check-out"],
-  welcome: ["مرحبًا بشركاء لوكيشن ترافيل", "Welcome, Location Travel partners"],
+  welcome: ["مرحبًا بشركاء النموذج للسياحة", "Welcome, Namozag Travel partners"],
   roomLabel: ["الغرفة", "Room"],
   management: ["الإدارة", "Management"],
   financial: ["الحسابات", "Financial department"],

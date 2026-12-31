@@ -14,7 +14,7 @@ import { noticeData, noticeWordParts, type WhtNotice } from "@/features/wht/mode
 
 const base: Company = {
   ...DEFAULT_COMPANY,
-  name: "لوكيشن ترافيل",
+  name: "النموذج للسياحة",
   legal_name: "",
   address: "عمارات العبور",
   email: "a@b.c",
@@ -33,7 +33,7 @@ describe("«إشعار خصم» letterhead (owner 2026-12-18)", () => {
   });
   it("falls back to the company profile when nothing was typed", () => {
     const h = letterhead(base);
-    expect(h.name).toBe("لوكيشن ترافيل");
+    expect(h.name).toBe("النموذج للسياحة");
     expect(h.city).toBe("القاهرة");
     expect(h.footer).toEqual(["عمارات العبور", "a@b.c", "Tel: 0100"]);
     expect(h.fallbackLogo).toBe("https://x/company/logo.jpg");
@@ -43,7 +43,7 @@ describe("«إشعار خصم» letterhead (owner 2026-12-18)", () => {
     const c: Company = {
       ...base,
       wht_notice: {
-        name: "شركة الوكيشن للتسويق الفندقي",
+        name: "شركة النموذج للتسويق السياحي",
         commercial_registration: "176910",
         tax_id: "658/349/295",
         footer: "32 El Obour Building\n\n www.x.com / info@x.com ",
@@ -54,7 +54,7 @@ describe("«إشعار خصم» letterhead (owner 2026-12-18)", () => {
       },
     };
     const h = letterhead(c);
-    expect(h.name).toBe("شركة الوكيشن للتسويق الفندقي");
+    expect(h.name).toBe("شركة النموذج للتسويق السياحي");
     expect(h.cr).toBe("176910");
     expect(h.taxId).toBe("658/349/295");
     expect(h.footer).toEqual(["32 El Obour Building", "www.x.com / info@x.com"]);

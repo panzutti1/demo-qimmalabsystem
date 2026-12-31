@@ -55,8 +55,8 @@ const base: ManifestRow = {
 };
 
 const company = {
-  name: "لوكيشن ترافيل",
-  name_en: "Location Travel",
+  name: "النموذج للسياحة",
+  name_en: "Namozag Travel",
   phone: "0100",
   whatsapp: null,
   logo_path: null,

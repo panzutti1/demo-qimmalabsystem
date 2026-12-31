@@ -26,7 +26,7 @@ const GAP = 9;
 const INK = "#0b283e";
 const TEAL = "#087567";
 const LINE = "#d9e5ea";
-const SITE = "system.alocation.com.eg/corporate";
+const SITE = "demo.example.com/corporate";
 const OCCUPANCIES = ["sgl", "dbl", "tpl", "quad"] as const;
 
 function paginate(groups: RateGroup[], bottom: number) {
@@ -168,7 +168,7 @@ export async function downloadRatesPdf(
     document.fonts.load("800 14px Cairo", "أسعار الفنادق"),
   ]);
   const doc = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4", compress: true });
-  doc.setProperties({ title: "Location Travel - Corporate hotel rates" });
+  doc.setProperties({ title: "Namozag Travel - Corporate hotel rates" });
   const writePage = (canvas: HTMLCanvasElement, index: number) => {
     if (index) doc.addPage();
     doc.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0,
@@ -211,7 +211,7 @@ export async function downloadRatesPdf(
   first.ctx.fillStyle = fade;
   first.ctx.fillRect(0, 0, WIDTH, 408);
   if (logo) paintBadge(first.ctx, logo, (WIDTH - 90) / 2, 43, 90);
-  label(first.ctx, "Location Travel", WIDTH / 2, 150,
+  label(first.ctx, "Namozag Travel", WIDTH / 2, 150,
     { color: "#fff", align: "center", size: 20, weight: 800 });
   rect(first.ctx, "#22cfb6", WIDTH / 2 - 21, 171, 42, 3);
   label(first.ctx, title, WIDTH / 2, 216,

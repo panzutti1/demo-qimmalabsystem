@@ -37,7 +37,7 @@ const v = (p: Partial<Voucher>): Voucher => ({
 });
 
 const LIST: Voucher[] = [
-  v({ ref: "RC26-00025", amount: 60000, party_name: "لوكيشن وسط البلد", notes: "تحصيل حجز" }),
+  v({ ref: "RC26-00025", amount: 60000, party_name: "النموذج وسط البلد", notes: "تحصيل حجز" }),
   v({ ref: "PY26-00019", kind: "supplier_payment", amount: 200000, party_name: "دوم مارينا" }),
   v({ ref: "EX26-00035", kind: "expense", amount: 60000 }),
   v({ ref: "OI26-00004", kind: "other_income", amount: 307.89 }),
@@ -80,7 +80,7 @@ describe("fin vouchers model", () => {
 
   it("filters combine and the search folds Arabic letters", () => {
     expect(filterVouchers(LIST, { ...NO_VOUCHER_FILTERS, q: "مارينا" }).map((x) => x.ref)).toEqual(["PY26-00019"]);
-    expect(filterVouchers(LIST, { ...NO_VOUCHER_FILTERS, q: "لوكيشن وسط" }).length).toBe(1);
+    expect(filterVouchers(LIST, { ...NO_VOUCHER_FILTERS, q: "النموذج وسط" }).length).toBe(1);
     expect(filterVouchers(LIST, { ...NO_VOUCHER_FILTERS, q: "rc26-00024" }).map((x) => x.ref)).toEqual([
       "RC26-00024",
       "RV26-00001",
@@ -104,6 +104,6 @@ describe("fin vouchers model", () => {
     expect(voucherState({ status: "draft" }).tone).toBe("wait");
     expect(voucherWhy(LIST[9]!)).toBe("عكس RC26-00024");
     const rows = voucherReportRows(LIST.slice(0, 1));
-    expect(rows[0]).toEqual([1, "RC26-00025", "2026-12-05", "سند قبض", "لوكيشن وسط البلد", "خزنة الشركة", "تحصيل حجز", "نقدي", "", "مُرحّل", "EGP", 60000]);
+    expect(rows[0]).toEqual([1, "RC26-00025", "2026-12-05", "سند قبض", "النموذج وسط البلد", "خزنة الشركة", "تحصيل حجز", "نقدي", "", "مُرحّل", "EGP", 60000]);
   });
 });

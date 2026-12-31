@@ -1,1 +1,0 @@
-CREATE POLICY collection_schedule_keys_owner ON ops_private.collection_schedule_keys FOR SELECT TO authenticated USING (actor=(SELECT auth.uid()) AND ((SELECT public.access_can('hotel_bookings.manage')) OR (SELECT public.access_can('receipts.create'))));

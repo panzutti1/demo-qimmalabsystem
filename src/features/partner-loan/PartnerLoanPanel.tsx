@@ -127,7 +127,7 @@ function useRefresh() {
 
 function CreateDialog({ onClose }: { onClose: () => void }) {
   const refresh = useRefresh();
-  const [name, setName] = useState("عاطف (تمويل شخصي)");
+  const [name, setName] = useState("الشريك (تمويل شخصي)");
   const [error, setError] = useState("");
   const save = useMutation({
     mutationFn: () => createPartnerLoanAccount(name.trim(), "PL-ATEF"),

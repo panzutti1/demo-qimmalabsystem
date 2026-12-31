@@ -1,4 +1,4 @@
-// The B2B site (corporate.alocation.com.eg): its own small SPA, built apart from the system.
+// The B2B site (corporate.example.com): its own small SPA, built apart from the system.
 // Reads VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY from the repo's .env (public values only).
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";

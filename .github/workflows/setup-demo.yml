@@ -1,0 +1,36 @@
+# Builds the demo database by hand from the Actions tab. Never runs by itself, and only ever writes to the demo project.
+name: Set up demo
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "build = first time, reset = empty the demo and build it again"
+        type: choice
+        options: [build, reset]
+        default: build
+      photos_source:
+        description: "Copy hotel photos from (https://<project>.supabase.co). Leave empty to skip."
+        default: ""
+permissions:
+  contents: read
+concurrency: setup-demo
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Database
+        env:
+          DB_URL: ${{ secrets.DEMO_DB_URL }}
+          DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+          MODE: ${{ inputs.mode }}
+        run: bash tools/demo/setup-db.sh
+      - name: Hotel photos
+        if: inputs.photos_source != ''
+        env:
+          DEMO_SERVICE_KEY: ${{ secrets.DEMO_SERVICE_KEY }}
+          PHOTOS_SOURCE: ${{ inputs.photos_source }}
+        run: node tools/demo/copy-photos.mjs

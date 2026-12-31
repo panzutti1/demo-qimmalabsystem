@@ -1,1 +1,0 @@
-alter function internal.line(uuid, numeric, numeric, text, uuid, uuid) set search_path = public;

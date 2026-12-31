@@ -1,5 +1,5 @@
-// «طلبات النشر»: listings the website admin («لوكيشن أدمن») wrote with a cost and a sell price. The general manager
-// sees both, the margin, and either approves (it goes live on alocation.com.eg at once), edits the sell price and
+// «طلبات النشر»: listings the website admin («النموذج أدمن») wrote with a cost and a sell price. The general manager
+// sees both, the margin, and either approves (it goes live on example.com at once), edits the sell price and
 // approves, or rejects with a reason. The cost is never touched here — only the sell price can be edited.
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";

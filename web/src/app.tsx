@@ -98,8 +98,8 @@ export function Link({
 }
 
 // ---------------------------------------------------------------- layout
-export const PHONE = "01157876555";
-export const EMAIL = "reservation@alocation.com.eg";
+export const PHONE = "01000000000";
+export const EMAIL = "info@example.com";
 
 export function Layout({ children, path }: { children: ReactNode; path: string }) {
   const { lang, setLang, t } = useLang();
@@ -138,7 +138,7 @@ export function Layout({ children, path }: { children: ReactNode; path: string }
           <Link to="/" className="lx-brand">
             <img src={img("logo.png")} alt="" width={46} height={46} />
             <span className="lx-brand-t">
-              <span className="lt-h lx-brand-name">{t("لوكيشن ترافيل", "Location Travel")}</span>
+              <span className="lt-h lx-brand-name">{t("النموذج للسياحة", "Namozag Travel")}</span>
               <span className="lx-brand-sub">{t("بوابة الشركات · B2B", "Corporate portal · B2B")}</span>
             </span>
           </Link>
@@ -199,8 +199,8 @@ export function Layout({ children, path }: { children: ReactNode; path: string }
           <div className="lx-foot-grid">
             <div className="lx-foot-brand">
               <img src={img("logo.png")} alt="" width={56} height={56} />
-              <p className="lt-h">{t("لوكيشن ترافيل", "Location Travel")}</p>
-              <p className="lx-dim">corporate.alocation.com.eg</p>
+              <p className="lt-h">{t("النموذج للسياحة", "Namozag Travel")}</p>
+              <p className="lx-dim">corporate.example.com</p>
             </div>
             <div>
               <p className="lx-foot-h">{t("الخدمات", "Services")}</p>
@@ -226,8 +226,8 @@ export function Layout({ children, path }: { children: ReactNode; path: string }
           <div className="lx-foot-note">
             © {new Date().getFullYear()}{" "}
             {t(
-              "لوكيشن ترافيل. الطلب مش تأكيد حجز — التأكيد بيوصلك من فريق الحجوزات.",
-              "Location Travel. A request is not a confirmed booking — our reservations team confirms it.",
+              "النموذج للسياحة. الطلب مش تأكيد حجز — التأكيد بيوصلك من فريق الحجوزات.",
+              "Namozag Travel. A request is not a confirmed booking — our reservations team confirms it.",
             )}
           </div>
         </div>

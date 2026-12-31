@@ -1,1 +1,0 @@
-ALTER POLICY "settings read anon" ON public.company_settings TO authenticated USING ((select public.is_active_member()));

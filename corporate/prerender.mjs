@@ -9,7 +9,7 @@ import path from "node:path";
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const DIST = path.join(ROOT, "dist");
-const SITE = process.env.CORPORATE_SITE_URL || "https://system.alocation.com.eg/corporate";
+const SITE = process.env.CORPORATE_SITE_URL || "https://demo.example.com/corporate";
 
 function env(name) {
   if (process.env[name]) return process.env[name];
@@ -35,7 +35,7 @@ export function hotelMeta(h, base, photoBase) {
         .join(" · ") + (p.currency === "EGP" ? " ج.م" : ` ${p.currency}`)
     : "";
   const stars = h.stars ? "★".repeat(h.stars) + " " : "";
-  const title = `${h.name} ${stars}— ${h.destination} | Location Travel B2B`;
+  const title = `${h.name} ${stars}— ${h.destination} | Namozag Travel B2B`;
   const desc = [
     h.meal_plan,
     prices && `من ${prices}`,

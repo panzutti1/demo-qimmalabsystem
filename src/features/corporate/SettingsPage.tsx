@@ -75,7 +75,7 @@ export function CorporateSettingsPage() {
             type="email"
             value={v.email}
             onChange={(e) => setV({ ...v, email: e.target.value })}
-            placeholder="b2b@locationtravel.com"
+            placeholder="b2b@example.com"
           />
         </label>
         {q.isError && <p className="text-sm text-red-600">{(q.error as Error).message}</p>}

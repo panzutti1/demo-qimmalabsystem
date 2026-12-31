@@ -32,7 +32,7 @@ export function OfferPage({ slug }: { slug: string }) {
   }, [slug]);
   useEffect(() => {
     if (!o) return;
-    document.title = `${o.title} — Location Travel B2B`;
+    document.title = `${o.title} — Namozag Travel B2B`;
     const dep = o.web.departures?.find((d) => !d.full && d.date >= todayCairo());
     if (dep) setDate(dep.date);
     if (o.kind === "daytrip") setPick((p) => ({ ...p, adult: 2 }));

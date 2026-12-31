@@ -43,10 +43,10 @@ describe("email texts", () => {
   it("every case has a subject, a greeting and a closing in both languages", () => {
     for (const kind of ALL)
       for (const lang of ["ar", "en"] as const) {
-        const t = emailText({ kind, lang, company: "LOCATION TRAVEL", to: co, ref: "R26-00779" });
+        const t = emailText({ kind, lang, company: "NAMOZAG TRAVEL", to: co, ref: "R26-00779" });
         expect(t.subject.length, `${kind} ${lang}`).toBeGreaterThan(5);
         expect(t.body).toContain("روز ترافيل");
-        expect(t.body).toContain("LOCATION TRAVEL");
+        expect(t.body).toContain("NAMOZAG TRAVEL");
         expect(t.body).not.toMatch(/undefined|null/);
         expect(KIND_LABEL[kind]).toBeTruthy();
       }
@@ -56,7 +56,7 @@ describe("email texts", () => {
     const t = emailText({
       kind: "documents",
       lang: "ar",
-      company: "لوكيشن",
+      company: "النموذج",
       to: { name: "جي بي اس" },
       ref: "R26-00779",
       receiver: "أحمد علي",

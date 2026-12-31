@@ -423,7 +423,7 @@ export function paperGuest(r: ManifestRow, ours: PaperFrom = NOBODY): string {
   return all.length ? all.join("، ") : paperFallback(r, ours);
 }
 /** No guest name: the customer's name, and only when there is none, our company's (owner 2026-12-05: «لو اسم الضيف
- *  مش متسجل تخرج باسم العميل، ولو اسم العميل والضيف مش متسجل يخرج باسم شركة لوكيشن»). */
+ *  مش متسجل تخرج باسم العميل، ولو اسم العميل والضيف مش متسجل يخرج باسم شركة النموذج»). */
 const paperFallback = (r: ManifestRow, ours: PaperFrom) =>
   (r.customer ?? "").trim() || ours.name || "—";
 

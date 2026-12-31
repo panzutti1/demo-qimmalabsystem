@@ -4,11 +4,11 @@ Read this first, then **AGENTS.md** (the full rule book: every feature, table, R
 
 ## What it is
 
-The internal system of a travel company (Valley X / alocation): bookings (contracted and outside hotels, transport, flights, visas, umrah / hajj, day trips), customers and suppliers, money (receipts, transfers, payables, statements, books, payroll, budgets), vouchers and customer papers, HR attendance, KPIs, a general manager's desk, a CRM for leads, and an employee report. The UI is Arabic (RTL); the people use Egyptian Arabic, and anything a customer reads is formal Arabic.
+The internal system of a travel company (Valley X / namozag): bookings (contracted and outside hotels, transport, flights, visas, umrah / hajj, day trips), customers and suppliers, money (receipts, transfers, payables, statements, books, payroll, budgets), vouchers and customer papers, HR attendance, KPIs, a general manager's desk, a CRM for leads, and an employee report. The UI is Arabic (RTL); the people use Egyptian Arabic, and anything a customer reads is formal Arabic.
 
 - Repo: `panzutti1/travel-partner-pro` — work on branch `feat/unified-booking`, deploy by pushing it to `main`.
-- Live site: https://system.alocation.com.eg (the company's own server; plain files, no app server).
-- Database: Supabase project `xdirzjppdtluoovzhnul`.
+- Live site: https://demo.example.com (the company's own server; plain files, no app server).
+- Database: Supabase project `fbkxivaqufsmeuqplumj`.
 - Stack: React + TanStack Router / Query + Tailwind (shadcn), Vite, Bun, Vitest; Supabase Postgres with RLS and RPCs.
 - Owner: Moaz Wael (general manager). There is a second GM, Atef El Beeh.
 

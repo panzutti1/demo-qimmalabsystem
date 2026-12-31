@@ -26,7 +26,7 @@ const r = (o: Partial<CashReceipt>): CashReceipt => ({
   payer: "نابل هورس",
   receiver: null,
   customer: { id: "c", name: "نابل هورس", code: "C1", phone: "0111140904" },
-  by: "Moaz Wael",
+  by: "Demo Manager",
   notes: "",
   check: null,
   bookings: [],
@@ -35,7 +35,7 @@ const r = (o: Partial<CashReceipt>): CashReceipt => ({
 
 const list = [
   r({ ref: "R26-00017", amount: 15450, date: "2026-12-03" }),
-  r({ ref: "0126-00001", amount: 50000, date: "2026-12-01", kind: "other_income", payer: "تمويل من مستر عاطف", customer: null, by: "عاطف البيه", account: "الخزينة الرئيسية للفنادق" }),
+  r({ ref: "0126-00001", amount: 50000, date: "2026-12-01", kind: "other_income", payer: "تمويل من الشريك", customer: null, by: "حسام البيه", account: "الخزينة الرئيسية للفنادق" }),
   r({ ref: "R26-00020", amount: 999, status: "reversed" }),
 ];
 
@@ -49,8 +49,8 @@ describe("cash receipts page", () => {
   });
   it("filters work together (Arabic letters folded)", () => {
     expect(applyFilters(list, { ...NO_FILTERS, kind: "other_income" }).map((x) => x.ref)).toEqual(["0126-00001"]);
-    expect(applyFilters(list, { ...NO_FILTERS, payer: "عاطف" })).toHaveLength(1);
-    expect(applyFilters(list, { ...NO_FILTERS, ref: "00017", by: "Moaz Wael" })).toHaveLength(1);
+    expect(applyFilters(list, { ...NO_FILTERS, payer: "الشريك" })).toHaveLength(1);
+    expect(applyFilters(list, { ...NO_FILTERS, ref: "00017", by: "Demo Manager" })).toHaveLength(1);
     expect(applyFilters(list, { ...NO_FILTERS, payer: "0111140" })).toHaveLength(2);
     expect(activeFilters({ ...NO_FILTERS, ref: "1", by: "x" })).toBe(2);
   });
@@ -74,6 +74,6 @@ describe("cash receipts page", () => {
     expect(receiptState(list[0]!).label).toBe("معتمد");
     expect(receiptState(list[2]!).label).toBe("ملغي");
     expect(receiptState(r({ check: "pending" })).label).toBe("مستني تأكيد الخزنة");
-    expect(reportRows(list)[1]).toEqual([2, "2026-12-01", "0126-00001", "إيراد تاني", "تمويل من مستر عاطف", "", "إيراد", "الخزينة الرئيسية للفنادق", "عاطف البيه", "معتمد", "EGP", 50000]);
+    expect(reportRows(list)[1]).toEqual([2, "2026-12-01", "0126-00001", "إيراد تاني", "تمويل من الشريك", "", "إيراد", "الخزينة الرئيسية للفنادق", "حسام البيه", "معتمد", "EGP", 50000]);
   });
 });

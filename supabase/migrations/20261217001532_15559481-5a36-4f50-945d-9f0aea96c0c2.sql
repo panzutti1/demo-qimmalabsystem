@@ -1,1 +1,0 @@
-GRANT EXECUTE ON FUNCTION ops_private.ub_create_collection(jsonb) TO authenticated;

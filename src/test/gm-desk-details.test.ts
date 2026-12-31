@@ -55,7 +55,7 @@ const inbox = {
       who: "هاجر احمد",
       user_id: "u1",
       at: "2026-12-11T06:30:00Z",
-      manager: "عاطف",
+      manager: "حسام",
     },
   ],
   attendance: [
@@ -94,7 +94,7 @@ describe("GM desk — full details of every request (owner 2026-12-11)", () => {
     expect(f["من يوم"]).toBe("2026-12-14");
     expect(f["لحد يوم"]).toBe("2026-12-15");
     expect(f["عدد الأيام"]).toBe("2 يوم");
-    expect(f["المدير المباشر"]).toBe("عاطف");
+    expect(f["المدير المباشر"]).toBe("حسام");
   });
 
   it("a transfer check carries the transfer number, the account and the customer", () => {

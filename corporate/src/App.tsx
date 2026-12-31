@@ -167,7 +167,7 @@ function Sidebar({
       <div className="ltc-brand">
         <img
           src={COMPANY_LOGO || img("mark.png")}
-          alt="Location Travel"
+          alt="Namozag Travel"
           className={COMPANY_LOGO ? "logo" : undefined}
           onError={(e) => {
             const el = e.currentTarget;
@@ -264,8 +264,8 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
         <button type="button" className="ltc-menu" aria-label="menu" onClick={onMenu}>
           <Menu size={20} />
         </button>
-        <span className="ltc-hello">Location Travel — B2B</span>
-        <img className="ltc-mobile-brand" src={COMPANY_LOGO || img("mark.png")} alt="Location Travel"
+        <span className="ltc-hello">Namozag Travel — B2B</span>
+        <img className="ltc-mobile-brand" src={COMPANY_LOGO || img("mark.png")} alt="Namozag Travel"
           onError={(e) => {
             const logo = e.currentTarget;
             if (!logo.src.endsWith("/mark.png")) logo.src = img("mark.png");
@@ -319,7 +319,7 @@ function Hero({ cat, q, onMenu }: { cat: SiteCatalog | null; q: Query; onMenu: (
         <span className="ltc-hello">
           <User size={18} /> {t("welcome")}
         </span>
-        <img className="ltc-mobile-brand" src={COMPANY_LOGO || img("mark.png")} alt="Location Travel"
+        <img className="ltc-mobile-brand" src={COMPANY_LOGO || img("mark.png")} alt="Namozag Travel"
           onError={(e) => {
             const logo = e.currentTarget;
             if (!logo.src.endsWith("/mark.png")) logo.src = img("mark.png");
@@ -432,7 +432,7 @@ function HotelRoute({ slug, cat, q }: { slug: string; cat: SiteCatalog; q: Query
     getHotel(slug).then(setH, () => setH(null));
   }, [slug]);
   useEffect(() => {
-    if (h) document.title = `${h.name} — Location Travel B2B`;
+    if (h) document.title = `${h.name} — Namozag Travel B2B`;
   }, [h]);
   return (
     <section className="ltc-body">

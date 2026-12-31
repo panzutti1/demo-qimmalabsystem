@@ -29,7 +29,7 @@ export function HotelPage({ slug, params }: { slug: string; params: URLSearchPar
     getItem<HotelItem>("hotel", slug).then(setH, () => setH(null));
   }, [slug]);
   useEffect(() => {
-    document.title = h ? `${h.name} — Location Travel B2B` : "Location Travel B2B";
+    document.title = h ? `${h.name} — Namozag Travel B2B` : "Namozag Travel B2B";
   }, [h]);
   useEffect(() => {
     if (!h || co <= ci) return;

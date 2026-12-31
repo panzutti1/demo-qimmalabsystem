@@ -19,8 +19,8 @@ const list = readReceipts([
     currency: "EGP",
     status: "posted",
     account: "خزنة القاهرة",
-    payer: "علياء",
-    customer: { id: "c", name: "علياء", code: "IND-0019", phone: "01066920447" },
+    payer: "منى",
+    customer: { id: "c", name: "منى", code: "IND-0019", phone: "01000000001" },
     by: "Moaz",
     bookings: [{ reservation_id: "r", ref: "R26-00558", title: "توليب الجلالة", amount: 5000 }],
   },
@@ -50,7 +50,7 @@ describe("cash receipts", () => {
     const html = renderToStaticMarkup(<CashReceiptPaper r={list[0]!} company={DEFAULT_COMPANY} />);
     expect(html).toContain("إيصال استلام نقدية");
     expect(html).toContain("لا يُعتد بهذا الإيصال إلا بوجود ختم الشركة");
-    expect(html).toContain("علياء");
+    expect(html).toContain("منى");
     expect(html).toContain("5,000");
     expect(
       renderToStaticMarkup(<CashReceiptPaper r={list[1]!} company={DEFAULT_COMPANY} />),

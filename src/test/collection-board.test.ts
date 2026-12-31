@@ -44,7 +44,7 @@ const meta: ReceivablesMeta = {
   ],
   bookings: [
     { id: "r1", created_on: "2026-11-20", seller: "u1", seller_name: "احمد" },
-    { id: "r2", created_on: "2026-11-21", seller: "u2", seller_name: "عاطف" },
+    { id: "r2", created_on: "2026-11-21", seller: "u2", seller_name: "حسام" },
     { id: "r3", created_on: "2026-11-22", seller: "u1", seller_name: "احمد" },
   ],
   collected: [{ customer: "c1", currency: "EGP", amount: 500, prev: 250 }],
@@ -146,7 +146,7 @@ describe("collection board (owner 2026-12-05)", () => {
     expect(
       filterBoard(b, { ...base, segment: "individual" }, TODAY).map((c) => c.customer_id),
     ).toEqual(["c2"]);
-    expect(filterBoard(b, { ...base, owner: "عاطف" }, TODAY).map((c) => c.customer_id)).toEqual([
+    expect(filterBoard(b, { ...base, owner: "حسام" }, TODAY).map((c) => c.customer_id)).toEqual([
       "c2",
     ]);
     expect(filterBoard(b, { ...base, age: "not_due" }, TODAY).map((c) => c.customer_id)).toEqual([

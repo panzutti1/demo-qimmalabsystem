@@ -21,7 +21,7 @@ const mv = (ref: string, date: string, over: Partial<StatementMove> = {}): State
   notes: "",
   check: null,
   bookings: [{ ref: "R26-00017", amount: 1000 }],
-  by: "عاطف",
+  by: "حسام",
   ...over,
 });
 

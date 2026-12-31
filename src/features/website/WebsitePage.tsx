@@ -64,7 +64,7 @@ export function WebsitePage({ section = "hotels" }: { section?: WebSection }) {
     <>
       <PageHeader
         title={`الموقع — ${meta.label}`}
-        description="اللي بيظهر للشركات على corporate.alocation.com.eg: اكتب سعر B2B، انشر، خلّيه مميز ورتّبه."
+        description="اللي بيظهر للشركات على corporate.example.com: اكتب سعر B2B، انشر، خلّيه مميز ورتّبه."
         actions={
           <Button asChild variant="outline">
             <Link to="/web-requests">

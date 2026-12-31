@@ -37,7 +37,7 @@ vi.mock("@/features/crm/api", async (orig) => {
       queryFn: async () => [
         {
           id: "u1",
-          name: "Moaz Wael",
+          name: "Demo Manager",
           job_title: "المدير العام",
           active: true,
           avatar_path: null,
@@ -96,7 +96,7 @@ function overview(over: Record<string, unknown> = {}) {
     data_from: "2026-10-17",
     profile: {
       id: "u1",
-      name: "Moaz Wael",
+      name: "Demo Manager",
       email: "moaz@example.com",
       job_title: "المدير العام",
       active: true,
@@ -314,7 +314,7 @@ describe("staff report page", () => {
     const onPick = vi.fn();
     mount(onPick);
     await screen.findByText("حجوزات لم تكتمل لسه");
-    fireEvent.click(screen.getByRole("button", { name: /Moaz Wael/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Demo Manager/ }));
     expect(screen.queryByText("Old Timer")).toBeNull();
     fireEvent.click(screen.getByLabelText("اعرض اللي مشيوا كمان", { exact: false }));
     expect(screen.getByText("Old Timer")).toBeInTheDocument();

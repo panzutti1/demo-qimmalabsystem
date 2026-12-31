@@ -130,23 +130,23 @@ import {
 } from "@/features/statements/supplier-paper";
 describe("supplier-side balance", () => {
   it("we owe him 750 (our net −750) → he reads +750 «رصيد مستحق لكم»", () => {
-    const b = supplierSideBalance(-750, "لوكيشن ترافيل");
+    const b = supplierSideBalance(-750, "النموذج للسياحة");
     expect(b.value).toBe(750);
     expect(b.ar).toBe("رصيد مستحق لكم");
     expect(balanceMoney(b.value)).toBe("750.00");
   });
   // no minus on his papers (owner 2026-12-08: «السالب دي تتفهم غلط»): the amount alone, the line under it says which way
   it("he owes us 1,200 (our net +1,200) → he reads 1,200 «رصيد مستحق لصالح شركة …», no minus", () => {
-    const b = supplierSideBalance(1200, "لوكيشن ترافيل");
+    const b = supplierSideBalance(1200, "النموذج للسياحة");
     expect(b.value).toBe(-1200);
-    expect(b.ar).toBe("رصيد مستحق لصالح شركة لوكيشن ترافيل");
+    expect(b.ar).toBe("رصيد مستحق لصالح شركة النموذج للسياحة");
     expect(balanceMoney(b.value)).toBe("1,200.00");
     expect(b.due).toBe("company");
   });
   it("zero is settled; the paid-at-supplier line names the company", () => {
     expect(supplierSideBalance(0.001, "x").due).toBe("none");
-    expect(underForSupplier("منها EGP 3,000.00 زيادة عن التكلفة لصالحنا", "لوكيشن")).toBe(
-      "منها EGP 3,000.00 زيادة عن التكلفة لصالح شركة لوكيشن",
+    expect(underForSupplier("منها EGP 3,000.00 زيادة عن التكلفة لصالحنا", "النموذج")).toBe(
+      "منها EGP 3,000.00 زيادة عن التكلفة لصالح شركة النموذج",
     );
   });
 });

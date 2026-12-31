@@ -27,9 +27,10 @@ describe("page keys", () => {
     const { menuPages } = await import("@/components/foundation/FoundationShell");
     const menu = menuPages().flatMap((g) => g.pages.map((p) => p.key)).sort();
     // the first list + every later migration that adds a page (file name contains «access_pages»)
-    const sql = readdirSync("supabase/migrations")
+    const sql = ["supabase/migrations_history", "supabase/migrations"]
+      .flatMap((dir) => readdirSync(dir).map((f) => `${dir}/${f}`))
       .filter((f) => f.includes("access_pages"))
-      .map((f) => readFileSync(`supabase/migrations/${f}`, "utf8"))
+      .map((f) => readFileSync(f, "utf8"))
       .join("\n");
     // pages a later migration took out of the menu (DELETE … WHERE key = '…')
     const gone = new Set([...sql.matchAll(/DELETE FROM public\.access_pages WHERE key = '([^']+)'/g)].map((m) => m[1]));

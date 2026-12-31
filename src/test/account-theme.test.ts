@@ -11,15 +11,15 @@ const LIVE: [string, string, string, string, string | null][] = [
   ["CAIRO-CASH", "خزينة المكتب الفرعية", "cashbox", "", "safe"],
   ["CAIRO-CASH2", "الخزينة الرئيسية للقاهرة", "cashbox", "", "safe"],
   ["CIB-924", "حساب الشركة CIB", "bank", "بنك CIB", "cib"],
-  ["CIB-97", "حساب مستر عاطف الشخصي", "bank", "CIB", "cib_personal"],
-  ["HUR-CASH", "خزينة الغردقة ريهام", "cashbox", "", "safe"],
+  ["CIB-97", "حساب الشريك الشخصي", "bank", "CIB", "cib_personal"],
+  ["HUR-CASH", "خزينة الغردقة سارة", "cashbox", "", "safe"],
   ["INSTA-010", "انستا 010", "bank", "انستا", "instapay"],
   ["INSTA-011", "انستا 011", "bank", "", "instapay"],
   ["MISR-1841", "حساب بنك مصر الشركة", "bank", "بنك مصر", "misr"],
   ["NET-EGP", "حساب المقاصة الداخلي (EGP)", "bank", "", "clearing"],
   ["NET-WHT-EGP", "خصم تحت حساب الضريبة (EGP) — حساب داخلي", "bank", "", "tax"],
   ["VOD-CASH", "فودافون اسلام", "wallet", "", "vodafone"],
-  ["VOD-CASH2", "فودافون ريهام", "wallet", "", "vodafone"],
+  ["VOD-CASH2", "فودافون سارة", "wallet", "", "vodafone"],
 ];
 
 describe("account card themes (owner 2026-12-08)", () => {

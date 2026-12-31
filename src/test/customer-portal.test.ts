@@ -50,11 +50,11 @@ const view: CustomerView = {
   payments: [{ date: "2026-12-01", ref: "RC-1", type: "دفعة", desc: "x", amount: 500, refund: false }],
   recon: { opening: 0, charged: 1700, openingDue: 0, additions: 0, paid: 500, discounts: 0, wht: 0, closing: 1200 },
 };
-const snap = portalSnapshot(view, { name: "لوكيشن ترافيل", name_en: "Location Travel", logo_path: null });
+const snap = portalSnapshot(view, { name: "النموذج للسياحة", name_en: "Namozag Travel", logo_path: null });
 
 describe("customer statement and link", () => {
   it("every key of a customer's snapshot is on the server's customer whitelist — no cost or supplier key", () => {
-    const sql = readFileSync("supabase/migrations/20261208013033_customer_portal.sql", "utf8");
+    const sql = readFileSync("supabase/migrations_history/20261208013033_customer_portal.sql", "utf8");
     const allowed = new Set(
       [...sql.match(/allowed text\[\] := ARRAY\[([\s\S]*?)\];/)![1]!.matchAll(/'([^']+)'/g)].map((m) => m[1]),
     );
@@ -74,10 +74,10 @@ describe("customer statement and link", () => {
   });
 
   it("he owes us → «رصيد مستحق عليكم لصالح شركة …» (orange); he has credit → «رصيد دائن لكم لدى شركة …» (green)", () => {
-    const owes = customerSideBalance(1200, "لوكيشن ترافيل");
-    expect(owes).toMatchObject({ value: 1200, due: "company", ar: "رصيد مستحق عليكم لصالح شركة لوكيشن ترافيل" });
-    const credit = customerSideBalance(-300, "لوكيشن ترافيل");
-    expect(credit).toMatchObject({ value: -300, due: "supplier", ar: "رصيد دائن لكم لدى شركة لوكيشن ترافيل" });
+    const owes = customerSideBalance(1200, "النموذج للسياحة");
+    expect(owes).toMatchObject({ value: 1200, due: "company", ar: "رصيد مستحق عليكم لصالح شركة النموذج للسياحة" });
+    const credit = customerSideBalance(-300, "النموذج للسياحة");
+    expect(credit).toMatchObject({ value: -300, due: "supplier", ar: "رصيد دائن لكم لدى شركة النموذج للسياحة" });
     expect(customerSideBalance(0.001, "x").due).toBe("none");
   });
 
@@ -89,8 +89,8 @@ describe("customer statement and link", () => {
   it("the link reads the customer's side; old supplier links stay the supplier's", () => {
     expect(snapSide(snap)).toBe("customer");
     expect(snapSide({})).toBe("supplier");
-    expect(readerBalance(snap, "لوكيشن ترافيل").ar).toBe("رصيد مستحق عليكم لصالح شركة لوكيشن ترافيل");
-    expect(readerClosing(snap, "لوكيشن ترافيل").value).toBe(1200);
+    expect(readerBalance(snap, "النموذج للسياحة").ar).toBe("رصيد مستحق عليكم لصالح شركة النموذج للسياحة");
+    expect(readerClosing(snap, "النموذج للسياحة").value).toBe(1200);
     expect(readerCells(snap)).toEqual({ toHim: 0, fromHim: 1200, fourth: 500 });
   });
 });

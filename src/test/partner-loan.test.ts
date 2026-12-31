@@ -37,7 +37,7 @@ describe("partner loan («حساب تمويل الشريك»)", () => {
       {
         id: "a",
         code: "PL-ATEF",
-        name: "عاطف",
+        name: "حسام",
         currency: "EGP",
         owed: "700",
         lent: 1050,
@@ -83,7 +83,7 @@ describe("partner loan («حساب تمويل الشريك»)", () => {
         {
           id: "2",
           code: "PL-ATEF",
-          name: "عاطف",
+          name: "حسام",
           kind: "wallet",
           currency: "EGP",
           is_active: true,

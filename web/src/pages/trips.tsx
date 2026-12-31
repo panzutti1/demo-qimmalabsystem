@@ -660,7 +660,7 @@ export function TripPage({ o }: { o: OfferItem }) {
   const [copied, setCopied] = useState(false);
   useUp(`${o.slug}-${data ? 1 : 0}`);
   useEffect(() => {
-    document.title = `${o.title} — Location Travel B2B`;
+    document.title = `${o.title} — Namozag Travel B2B`;
   }, [o.title]);
 
   const pics = (w.photos?.length ? w.photos.map((ph) => photoUrl(SUPABASE_URL, "offer-photos", ph)) : [kindImage(o.kind)]);

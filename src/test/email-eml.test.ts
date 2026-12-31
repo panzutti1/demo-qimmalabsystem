@@ -79,7 +79,7 @@ describe("email from the employee's own mailbox", () => {
     );
     const html = brandedHtml(
       {
-        name: "لوكيشن",
+        name: "النموذج",
         name_en: "LOCATION",
         legal_name: "",
         brand_color: "bad",
@@ -94,7 +94,7 @@ describe("email from the employee's own mailbox", () => {
     );
     expect(html).toContain('dir="rtl"');
     expect(html).toContain("#15233b");
-    expect(html).toContain("لوكيشن");
+    expect(html).toContain("النموذج");
   });
 
   it("names the message file safely", () => {

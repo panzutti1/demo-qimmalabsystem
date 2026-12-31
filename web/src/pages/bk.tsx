@@ -826,7 +826,7 @@ export function BkHotelPage({ slug, params }: { slug: string; params: URLSearchP
     getItem<HotelItem>("hotel", slug).then(setH, () => setH(null));
   }, [slug]);
   useEffect(() => {
-    if (h) document.title = `${h.name} — Location Travel B2B`;
+    if (h) document.title = `${h.name} — Namozag Travel B2B`;
   }, [h]);
   useEffect(() => {
     let alive = true;
