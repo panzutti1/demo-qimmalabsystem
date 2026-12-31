@@ -64,7 +64,8 @@ import {
   dateAr,
   formatMoney,
   nights,
-  earliestBookDate, todayIso,
+  earliestBookDate,
+  todayIso,
 } from "@/features/operations/model";
 import { DraftGroupRooming } from "./DraftGroupRooming";
 import { DockedSheet } from "./rooming-dock";
@@ -283,7 +284,9 @@ export function HotelLineCard({
       if (target.rooms.length === 0) return;
       next = {
         ...target,
-        rooms: target.rooms.map((r, i) => (i === target.rooms.length - 1 ? { ...r, qty: r.qty + 1 } : r)),
+        rooms: target.rooms.map((r, i) =>
+          i === target.rooms.length - 1 ? { ...r, qty: r.qty + 1 } : r,
+        ),
       };
     }
     if (periods.length) onPeriodChange?.(next);
@@ -351,17 +354,24 @@ export function HotelLineCard({
         </div>
       )}
       {(line.type === "hotel" || line.type === "external_hotel") && (
-        <DockedSheet title={line.type === "external_hotel" ? line.hotelName : (fallbackHotel?.name ?? "")}>
-          <SheetSection setHost={setHost} onAdd={addRoomToLast} />
+        <DockedSheet
+          title={line.type === "external_hotel" ? line.hotelName : (fallbackHotel?.name ?? "")}
+        >
+          <SheetSection
+            setHost={setHost}
+            onAdd={addRoomToLast}
+            tools={
+              onGroup && named && !amend ? (
+                <DraftGroupRooming
+                  group={[line, ...periods]}
+                  pax={pax}
+                  customerName={customerName ?? ""}
+                  onGroup={onGroup}
+                />
+              ) : null
+            }
+          />
         </DockedSheet>
-      )}
-      {onGroup && named && !amend && (
-        <DraftGroupRooming
-          group={[line, ...periods]}
-          pax={pax}
-          customerName={customerName ?? ""}
-          onGroup={onGroup}
-        />
       )}
     </>
   );
@@ -645,7 +655,9 @@ function Chip({
       onClick={onClick}
       className={cn(
         "shrink-0 rounded-full border px-3 py-1 text-xs transition-colors",
-        on ? "border-primary bg-primary-solid text-primary-foreground" : "bg-card/60 hover:bg-muted",
+        on
+          ? "border-primary bg-primary-solid text-primary-foreground"
+          : "bg-card/60 hover:bg-muted",
       )}
     >
       {children}
@@ -1219,7 +1231,14 @@ function ContractedHotel({
   // a room changes type in the sheet: it leaves its type (later rooms move up) and joins the new one as its last room,
   // taking its names, notes and guests with it
   const retypeRoom = (slot: string, toType: string) => {
-    const res = retypeRoomIn(line.rooms, line.roomInfo ?? {}, line.assign, slot, toType, line.roomNotes);
+    const res = retypeRoomIn(
+      line.rooms,
+      line.roomInfo ?? {},
+      line.assign,
+      slot,
+      toType,
+      line.roomNotes,
+    );
     if (res) set(res);
   };
   // «+ غرفة» in the sheet: one more room of the last room's type (change its type from its own list)
@@ -1759,7 +1778,13 @@ function RoomDates({
           max={90}
           inputMode="numeric"
           aria-label="عدد الليالي"
-          value={/^20\d\d-\d\d-\d\d$/.test(v.a) && /^20\d\d-\d\d-\d\d$/.test(v.b) && nights(v.a, v.b) >= 1 ? nights(v.a, v.b) : ""}
+          value={
+            /^20\d\d-\d\d-\d\d$/.test(v.a) &&
+            /^20\d\d-\d\d-\d\d$/.test(v.b) &&
+            nights(v.a, v.b) >= 1
+              ? nights(v.a, v.b)
+              : ""
+          }
           onChange={(e) => {
             const n = Math.floor(Number(e.target.value));
             if (!Number.isFinite(n) || n < 1 || n > 90) return;
@@ -1785,11 +1810,17 @@ function RoomDates({
 }
 
 /** One room of the sheet: a single line (room, its dates, name, phone, children, note); ages / note open under it. */
-/** «شيت التسكين» of the card: ONE table for every period (owner 2026-11-22), the periods' own switches under it. */
+/**
+ * «شيت التسكين» of the card: ONE table for every period (owner 2026-11-22). Order (owner 2026-12-31): each period's
+ * «كل غرفة باسم / كل الغرف باسم واحد», then the sheet to download / upload, then the rooms and their names.
+ */
 function SheetSection({
   setHost,
   onAdd,
+  tools,
 }: {
+  /** «نزّل الشيت للعميل / ارفعه بعد ما يتملي»: stays in view when the names are closed */
+  tools?: ReactNode;
   setHost: (el: HTMLElement | null) => void;
   /** «+ غرفة»: one more room in the last period (its dates can be changed on the row) */
   onAdd?: (() => void) | undefined;
@@ -1799,41 +1830,57 @@ function SheetSection({
   // opens and closes as the agent likes (owner 2026-11-28); closed rows stay mounted, nothing typed is lost
   const [open, setOpen] = useState(true);
   return (
-    <section
-      className={cn("space-y-2", !show && "hidden has-[[data-sheet]]:block")}
-      aria-label="شيت التسكين"
-    >
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center gap-2 text-start text-sm font-medium"
+    <>
+      <section
+        className={cn("space-y-2", !show && "hidden has-[[data-sheet]]:block")}
+        aria-label="شيت التسكين"
       >
-        <span>
-          شيت التسكين
-          <span className="ms-2 text-xs font-normal text-muted-foreground">
-            اختياري — كل الفترات في شيت واحد: الاسم، التليفون، تاريخ كل غرفة، الأطفال وملاحظة للفندق
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+          className="flex w-full items-center gap-2 text-start text-sm font-medium"
+        >
+          <span>
+            شيت التسكين
+            <span className="ms-2 text-xs font-normal text-muted-foreground">
+              اختياري — كل الفترات في شيت واحد: الاسم، التليفون، تاريخ كل غرفة، الأطفال وملاحظة
+              للفندق
+            </span>
           </span>
-        </span>
-        <span className="ms-auto inline-flex shrink-0 items-center gap-1 text-xs text-muted-foreground">
-          {open ? "اقفل" : `افتح${ctx?.grid.total ? ` (${ctx.grid.total} غرفة)` : ""}`}
-          <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} />
-        </span>
-      </button>
-      <div className={cn("space-y-2", !open && "hidden")}>
-      <SheetSummary />
-      <RoomSheetTable
-        cols={ctx?.hasPrice ? ROOM_COLS_PRICE : ROOM_COLS}
-        labels={ctx?.hasPrice ? [...ROOM_HEAD, "السعر"] : ROOM_HEAD}
-      />
-      {show && onAdd && (
-        <Button type="button" size="sm" variant="outline" className="self-start" onClick={onAdd}>
-          <Plus className="size-4" /> غرفة
-        </Button>
-      )}
-      <div ref={setHost} className="flex flex-col gap-2" data-host />
-      </div>
-    </section>
+          <span className="ms-auto inline-flex shrink-0 items-center gap-1 text-xs text-muted-foreground">
+            {open ? "اقفل" : `افتح${ctx?.grid.total ? ` (${ctx.grid.total} غرفة)` : ""}`}
+            <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} />
+          </span>
+        </button>
+        <div
+          ref={setHost}
+          className={cn("flex flex-col gap-2 empty:hidden", !open && "hidden")}
+          data-host
+        />
+        {show && tools}
+        <div className={cn("space-y-2", !open && "hidden")}>
+          <SheetSummary />
+          <RoomSheetTable
+            cols={ctx?.hasPrice ? ROOM_COLS_PRICE : ROOM_COLS}
+            labels={ctx?.hasPrice ? [...ROOM_HEAD, "السعر"] : ROOM_HEAD}
+          />
+          {show && onAdd && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              className="self-start"
+              onClick={onAdd}
+            >
+              <Plus className="size-4" /> غرفة
+            </Button>
+          )}
+        </div>
+      </section>
+      {/* no rooms yet: the section is hidden, the customer's sheet can still be uploaded */}
+      {!show && tools}
+    </>
   );
 }
 
